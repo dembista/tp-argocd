@@ -1,0 +1,23 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tp-web
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/dembista/tp-argocd.git
+    targetRevision: main
+    path: charts/mon-app
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tp-argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
